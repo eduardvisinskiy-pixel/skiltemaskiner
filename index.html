@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Skiltemaskiner.dk | Maskiner, materialer og tilbehør</title>
+
+  <meta
+    name="description"
+    content="Find maskiner, materialer og tilbehør til skilteproduktion hos Skiltemaskiner.dk. Skæreplottere, varmepressere, folie, software og værktøj."
+  />
+
+  <meta name="robots" content="index, follow" />
+
+  <link rel="preconnect" href="https://www.skilteproduktion.dk" />
+  <link rel="dns-prefetch" href="https://www.skilteproduktion.dk" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-inner container">
+
+    <a href="#" class="logo" aria-label="Skiltemaskiner.dk">
+      <img
+        src="logo.png"
+        alt="Skiltemaskiner.dk logo"
+        class="logo-img"
+        width="70"
+        height="70"
+        loading="eager"
+        decoding="async"
+      >
+
+      <div class="logo-text">
+        <strong>Skiltemaskiner.dk</strong>
+        <span>Maskiner, materialer og tilbehør</span>
+      </div>
+    </a>
+
+    <nav class="nav" aria-label="Hovednavigation">
+      <a href="#productsSection">Produkter</a>
+      <a href="#guide">Guide</a>
+      <a href="#contact">Kontakt</a>
+    </nav>
+
+    <div class="header-action">
+      <a
+        href="https://www.skilteproduktion.dk/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="header-btn"
+      >
+        Gå til butik
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <span class="eyebrow">Professionel skilteproduktion</span>
+
+      <h1>Maskiner, materialer og tilbehør til skilteproduktion</h1>
+
+      <p>
+        Find skæreplottere, varmepressere, folie, software, værktøj og udstyr
+        til både hobby, værksted og professionel produktion.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#productsSection" class="hero-btn primary">
+          Se produkter
+        </a>
+
+        <a href="#guide" class="hero-btn secondary">
+          Læs guide
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Derfor Skiltemaskiner.dk</h3>
+
+      <ul>
+        <li>Alle produkter samlet i én overskuelig katalogløsning</li>
+        <li>Filtrering efter kategori, underkategori og mærke</li>
+        <li>Direkte link videre til Skilteproduktion.dk</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="filters container" id="productsSection">
+  <div class="filters-top">
+    <button id="filterToggle" class="filter-toggle" type="button">
+      Filtre
+    </button>
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Søg efter produkt, materiale, maskine eller mærke..."
+        autocomplete="off"
+      />
+    </div>
+  </div>
+
+  <div id="filtersPanel" class="filters-panel hidden">
+    <div class="filter-group">
+      <label for="categoryFilter">Kategori</label>
+      <select id="categoryFilter">
+        <option value="">Alle kategorier</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="subCategoryFilter">Underkategori</label>
+      <select id="subCategoryFilter">
+        <option value="">Alle underkategorier</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="brandFilter">Mærke</label>
+      <select id="brandFilter">
+        <option value="">Alle mærker</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="sortFilter">Sortering</label>
+      <select id="sortFilter">
+        <option value="default">Standard</option>
+        <option value="price_low">Pris: lav til høj</option>
+        <option value="price_high">Pris: høj til lav</option>
+        <option value="name_az">Navn: A-Z</option>
+        <option value="name_za">Navn: Z-A</option>
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button id="applyFilters" class="apply-filters" type="button">
+        Anvend filtre
+      </button>
+
+      <button id="resetFilters" class="reset-filters" type="button">
+        Nulstil
+      </button>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <div id="products" class="products-grid">
+    <p class="message">Indlæser produkter...</p>
+  </div>
+
+  <button id="loadMoreBtn" class="load-more-btn" type="button">
+    Vis flere produkter
+  </button>
+</main>
+
+<div class="modal" id="productModal">
+  <div class="modal-content">
+    <button
+      class="modal-close"
+      id="closeModal"
+      type="button"
+      aria-label="Luk vindue"
+    >
+      &times;
+    </button>
+
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<section class="machine-guide container" id="guide">
+  <div class="guide-intro">
+    <span>Guide</span>
+
+    <h2>Vælg det rigtige udstyr til skilteproduktion</h2>
+
+    <p>
+      Det rigtige udstyr afhænger af, om du arbejder med folie, tekstiltryk,
+      laminering, print, ID-kort eller kreativ produktion. Skiltemaskiner.dk
+      hjælper dig med at få overblik over maskiner, materialer, software og
+      tilbehør til professionel skilteproduktion.
+    </p>
+  </div>
+
+  <div class="guide-tabs">
+    <button class="guide-tab active" type="button" data-guide="plotter">
+      Skæreplotter
+    </button>
+
+    <button class="guide-tab" type="button" data-guide="heatpress">
+      Varmepresser
+    </button>
+
+    <button class="guide-tab" type="button" data-guide="printer">
+      Printer
+    </button>
+
+    <button class="guide-tab" type="button" data-guide="lamination">
+      Laminering
+    </button>
+  </div>
+
+  <div class="guide-panels">
+    <article class="guide-panel active" id="guide-plotter">
+      <h3>Skæreplottere til folie, stickers og dekoration</h3>
+
+      <p>
+        En skæreplotter er en af de vigtigste maskiner i skilteproduktion.
+        Den bruges til at skære folie, tekstilfolie, stickers, bogstaver,
+        logoer og grafiske dekorationer præcist efter dit design.
+      </p>
+
+      <p>
+        Skæreplottere er særligt relevante, hvis du arbejder med
+        vinduesdekoration, bilfolie, facadeskilte, labels, wallstickers eller
+        tekstiltryk. Maskinen gør det muligt at producere både små detaljer
+        og større grafiske elementer med ensartet kvalitet.
+      </p>
+
+      <p>
+        Til hobbybrug eller mindre produktion kan en kompakt skæreplotter
+        være nok. Til professionel brug anbefales ofte en bredere model med
+        bedre præcision, højere hastighed og mere stabil materialefremføring.
+      </p>
+    </article>
+
+    <article class="guide-panel" id="guide-heatpress">
+      <h3>Varmepressere til tekstiltryk og transfer</h3>
+
+      <p>
+        En varmepresser bruges til at overføre tekstilfolie, transfertryk,
+        logoer og grafiske motiver til tøj, tasker, arbejdstøj og andre
+        tekstiler.
+      </p>
+
+      <p>
+        Den rigtige varmepresser sikrer jævnt tryk, korrekt temperatur og
+        stabil overførsel. Det er vigtigt for at opnå et holdbart resultat,
+        der kan tåle vask og daglig brug.
+      </p>
+
+      <p>
+        Til små projekter kan en håndvarmepresser være praktisk, mens en
+        større semi-automatisk eller automatisk varmepresser er bedre til
+        virksomheder, der producerer mange tryk eller arbejder professionelt
+        med tekstiltryk.
+      </p>
+    </article>
+
+    <article class="guide-panel" id="guide-printer">
+      <h3>Printere til skilte, grafik og produktion</h3>
+
+      <p>
+        Printere til skilteproduktion bruges til at fremstille grafik, labels,
+        klistermærker, plakater, printfolie og visuelle materialer til både
+        indendørs og udendørs brug.
+      </p>
+
+      <p>
+        Valget af printer afhænger af, hvilke materialer du vil arbejde med,
+        hvor store produktioner du har, og om printet skal bruges til
+        dekoration, reklame, tekstiltryk eller professionel skiltning.
+      </p>
+
+      <p>
+        En god printer kan være en central del af et professionelt workflow
+        sammen med skæreplotter, laminering og efterbehandling. Det giver
+        mulighed for at producere komplette løsninger fra design til færdigt
+        produkt.
+      </p>
+    </article>
+
+    <article class="guide-panel" id="guide-lamination">
+      <h3>Laminering og efterbehandling</h3>
+
+      <p>
+        Laminering bruges til at beskytte print, folie og grafiske materialer
+        mod slid, fugt, snavs og UV-påvirkning. Det er især vigtigt, hvis
+        materialet skal bruges udendørs eller i miljøer med meget berøring.
+      </p>
+
+      <p>
+        Med laminering får dine skilte, labels og print længere levetid og et
+        mere professionelt finish. Det kan også give overfladen et bestemt
+        udtryk, f.eks. blank, mat eller ekstra slidstærk finish.
+      </p>
+
+      <p>
+        Laminering er ofte sidste trin i skilteproduktion og er særligt
+        relevant for virksomheder, der ønsker stabile, holdbare og
+        professionelle resultater til kunder.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="support-cta container" id="contact">
+  <div class="support-content">
+    <span>Spørgsmål eller hjælp?</span>
+
+    <h2>Har du brug for hjælp til at vælge det rigtige udstyr?</h2>
+  </div>
+
+  <div class="support-actions">
+    <a href="mailto:salg@skilteproduktion.dk" class="support-btn primary">
+      Kontakt os
+    </a>
+
+    <a
+      href="https://www.skilteproduktion.dk/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="support-btn secondary"
+    >
+      Gå til hovedsiden
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner container">
+    <div class="footer-col">
+      <h3>Information</h3>
+
+      <a href="#productsSection">Produkter</a>
+      <a href="#guide">Guide</a>
+      <a href="#contact">Kontakt</a>
+      <a
+        href="https://www.skilteproduktion.dk/handelsbetingelser_9424.html"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Handelsbetingelser
+      </a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Kategorier</h3>
+
+      <a href="#productsSection">Maskiner</a>
+      <a href="#productsSection">Materialer</a>
+      <a href="#productsSection">Tilbehør</a>
+    </div>
+
+    <div class="footer-col footer-info">
+      <h3>Butiksinformation</h3>
+
+      <p>
+        <strong>Skiltemaskiner.dk</strong><br />
+        Maskiner, materialer og tilbehør til skilteproduktion
+      </p>
+
+      <p>
+        <strong>E-mail:</strong><br />
+        <a href="mailto:salg@skilteproduktion.dk">
+          salg@skilteproduktion.dk
+        </a>
+      </p>
+
+      <p>
+        <strong>Hovedside:</strong><br />
+        <a
+          href="https://www.skilteproduktion.dk/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Skilteproduktion.dk
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Skiltemaskiner.dk
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Skiltemaskiner.dk",
+  "url": "https://skiltemaskiner.dk",
+  "email": "salg@skilteproduktion.dk",
+  "description": "Maskiner, materialer og tilbehør til professionel skilteproduktion."
+}
+</script>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
